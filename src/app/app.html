@@ -1,42 +1,136 @@
-<h1>Gestión de Gastos</h1>
+<div class="layout">
 
-<button (click)="toggle()">Agregar gasto</button>
+  <!-- SIDEBAR -->
 
-<!-- FORMULARIO -->
-<div *ngIf="mostrar">
-  <input [(ngModel)]="nombre" placeholder="Nombre">
-  <input [(ngModel)]="monto" type="number" placeholder="Monto">
-  <input [(ngModel)]="categoria" placeholder="Categoría">
-  <input [(ngModel)]="fecha" type="date">
+  <app-sidebar></app-sidebar>
 
-  <button (click)="agregarGasto()">Guardar</button>
+  <!-- CONTENIDO -->
+
+  <div class="content">
+
+    <!-- HEADER -->
+
+    <app-header></app-header>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+      <div class="topbar">
+
+        <div>
+          <h1>Lista de Gastos</h1>
+          <p>Administra y revisa tus gastos recientes</p>
+        </div>
+
+        <button
+          class="btn-primary"
+          (click)="toggle()">
+
+          + Nuevo Gasto
+
+        </button>
+
+      </div>
+
+      <!-- FORMULARIO -->
+
+      @if (mostrar) {
+
+        <div class="card">
+
+          <h2>Nuevo Gasto</h2>
+
+          <div class="form-grid">
+
+            <input
+              [(ngModel)]="nombre"
+              placeholder="Descripción">
+
+            <input
+              [(ngModel)]="monto"
+              type="number"
+              placeholder="Monto">
+
+            <input
+              [(ngModel)]="fecha"
+              type="date">
+
+            <input
+              [(ngModel)]="categoria"
+              placeholder="Categoría">
+
+          </div>
+
+          <button
+            class="btn-primary"
+            (click)="agregarGasto()">
+
+            Guardar Gasto
+
+          </button>
+
+        </div>
+
+      }
+
+      <!-- TABLA -->
+
+      <div class="card">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Descripción</th>
+              <th>Monto</th>
+              <th>Fecha</th>
+              <th>Categoría</th>
+              <th>Acciones</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (gasto of gastos(); track gasto) {
+
+              <tr>
+
+                <td>{{ gasto.nombre }}</td>
+                <td>${{ gasto.monto }}</td>
+                <td>{{ gasto.fecha }}</td>
+                <td>{{ gasto.categoria }}</td>
+
+                <td>
+
+                  <button
+                    class="btn-danger"
+                    (click)="eliminar($index)">
+
+                    Eliminar
+
+                  </button>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <app-footer></app-footer>
+
+  </div>
+
 </div>
-
-<hr>
-
-<!-- TABLA -->
-<table border="1" style="width:100%; margin-top:20px;">
-  <thead>
-    <tr>
-      <th>Descripción</th>
-      <th>Monto</th>
-      <th>Fecha</th>
-      <th>Categoría</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    @for (gasto of gastos(); track gasto) {
-      <tr>
-        <td>{{ gasto.nombre }}</td>
-        <td>{{ gasto.monto }}</td>
-        <td>{{ gasto.fecha }}</td>
-        <td>{{ gasto.categoria }}</td>
-        <td>
-          <button (click)="eliminar($index)">Eliminar</button>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>

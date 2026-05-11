@@ -1,0 +1,8 @@
+export interface Expense {
+
+  nombre: string;
+  monto: number;
+  fecha: string;
+  categoria: string;
+
+}
