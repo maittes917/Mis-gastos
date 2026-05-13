@@ -1,18 +1,10 @@
 <div class="layout">
 
-  <!-- SIDEBAR -->
-
   <app-sidebar></app-sidebar>
-
-  <!-- CONTENIDO -->
 
   <div class="content">
 
-    <!-- HEADER -->
-
     <app-header></app-header>
-
-    <!-- DASHBOARD -->
 
     <div class="dashboard">
 
@@ -23,17 +15,11 @@
           <p>Administra y revisa tus gastos recientes</p>
         </div>
 
-        <button
-          class="btn-primary"
-          (click)="toggle()">
-
+        <button (click)="toggle()">
           + Nuevo Gasto
-
         </button>
 
       </div>
-
-      <!-- FORMULARIO -->
 
       @if (mostrar) {
 
@@ -62,19 +48,13 @@
 
           </div>
 
-          <button
-            class="btn-primary"
-            (click)="agregarGasto()">
-
+          <button (click)="agregarGasto()">
             Guardar Gasto
-
           </button>
 
         </div>
 
       }
-
-      <!-- TABLA -->
 
       <div class="card">
 
@@ -104,15 +84,11 @@
                 <td>{{ gasto.categoria }}</td>
 
                 <td>
-
                   <button
                     class="btn-danger"
                     (click)="eliminar($index)">
-
                     Eliminar
-
                   </button>
-
                 </td>
 
               </tr>
@@ -126,8 +102,6 @@
       </div>
 
     </div>
-
-    <!-- FOOTER -->
 
     <app-footer></app-footer>
 

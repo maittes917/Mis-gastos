@@ -2,19 +2,26 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+import { Sidebar } from './layout/sidebar/sidebar';
+import { Header } from './layout/header/header';
+import { Footer } from './layout/footer/footer';
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [
+    CommonModule,
+    FormsModule,
+    Sidebar,
+    Header,
+    Footer
+  ],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.css']
 })
 export class AppComponent {
 
-  // SIGNAL
   gastos = signal<any[]>([]);
-
-  // CONTROL FORM
   mostrar = false;
 
   nombre: string = '';
@@ -22,12 +29,10 @@ export class AppComponent {
   categoria: string = '';
   fecha: string = '';
 
-  // MOSTRAR / OCULTAR FORM
   toggle() {
     this.mostrar = !this.mostrar;
   }
 
-  // AGREGAR
   agregarGasto() {
     if (this.nombre && this.monto) {
       this.gastos.update(lista => [
@@ -49,11 +54,9 @@ export class AppComponent {
     }
   }
 
-  // ELIMINAR
   eliminar(i: number) {
     this.gastos.update(lista =>
       lista.filter((_, index) => index !== i)
     );
   }
-
 }
