@@ -6,6 +6,9 @@ import { Sidebar } from './layout/sidebar/sidebar';
 import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 
+// 🔥 IMPORTANTE
+import { ListaGastosComponent } from './features/gastos/lista-gastos/lista-gastos';
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -14,7 +17,8 @@ import { Footer } from './layout/footer/footer';
     FormsModule,
     Sidebar,
     Header,
-    Footer
+    Footer,
+    ListaGastosComponent   // ✅ AQUÍ ES LA CLAVE
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.css']

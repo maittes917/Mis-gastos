@@ -1,0 +1,50 @@
+<h2>💰 Mis Gastos</h2>
+
+<button (click)="abrirModal()">+ Nuevo Gasto</button>
+
+<h3>Total: {{ total }}</h3>
+
+<div class="card">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Descripción</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let gasto of gastos; let i = index">
+        <td>{{ gasto.descripcion }}</td>
+        <td>${{ gasto.monto }}</td>
+        <td>{{ gasto.fecha }}</td>
+        <td>{{ gasto.categoria }}</td>
+        <td>
+          <button (click)="eliminarGasto(i)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" *ngIf="mostrarModal">
+  <div class="modal-content">
+
+    <h2>Nuevo Gasto</h2>
+
+    <input [(ngModel)]="nuevoGasto.descripcion" placeholder="Descripción">
+    <input [(ngModel)]="nuevoGasto.monto" type="number" placeholder="Monto">
+    <input [(ngModel)]="nuevoGasto.categoria" placeholder="Categoría">
+    <input [(ngModel)]="nuevoGasto.fecha" type="date">
+
+    <button (click)="agregarGasto()">Guardar</button>
+    <button (click)="cerrarModal()">Cancelar</button>
+
+  </div>
+</div>

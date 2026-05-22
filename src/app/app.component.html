@@ -2,109 +2,14 @@
 
   <app-sidebar></app-sidebar>
 
-  <div class="content">
-
+  <div class="main">
     <app-header></app-header>
 
-    <div class="dashboard">
-
-      <div class="topbar">
-
-        <div>
-          <h1>Lista de Gastos</h1>
-          <p>Administra y revisa tus gastos recientes</p>
-        </div>
-
-        <button (click)="toggle()">
-          + Nuevo Gasto
-        </button>
-
-      </div>
-
-      @if (mostrar) {
-
-        <div class="card">
-
-          <h2>Nuevo Gasto</h2>
-
-          <div class="form-grid">
-
-            <input
-              [(ngModel)]="nombre"
-              placeholder="Descripción">
-
-            <input
-              [(ngModel)]="monto"
-              type="number"
-              placeholder="Monto">
-
-            <input
-              [(ngModel)]="fecha"
-              type="date">
-
-            <input
-              [(ngModel)]="categoria"
-              placeholder="Categoría">
-
-          </div>
-
-          <button (click)="agregarGasto()">
-            Guardar Gasto
-          </button>
-
-        </div>
-
-      }
-
-      <div class="card">
-
-        <table>
-
-          <thead>
-
-            <tr>
-              <th>Descripción</th>
-              <th>Monto</th>
-              <th>Fecha</th>
-              <th>Categoría</th>
-              <th>Acciones</th>
-            </tr>
-
-          </thead>
-
-          <tbody>
-
-            @for (gasto of gastos(); track gasto) {
-
-              <tr>
-
-                <td>{{ gasto.nombre }}</td>
-                <td>${{ gasto.monto }}</td>
-                <td>{{ gasto.fecha }}</td>
-                <td>{{ gasto.categoria }}</td>
-
-                <td>
-                  <button
-                    class="btn-danger"
-                    (click)="eliminar($index)">
-                    Eliminar
-                  </button>
-                </td>
-
-              </tr>
-
-            }
-
-          </tbody>
-
-        </table>
-
-      </div>
-
+    <div class="content">
+      <app-lista-gastos></app-lista-gastos>  <!-- 🔥 ESTA LÍNEA ES CLAVE -->
     </div>
-
-    <app-footer></app-footer>
 
   </div>
 
 </div>
+``
